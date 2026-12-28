@@ -1,4 +1,48 @@
 #include <iostream>
+#include <string>
 using namespace std;
 
-int main() {
+// constantes
+const int DIMENSAO_TABULEIRO_MIN = 3;
+const int DIMENSAO_TABULEIRO_MAX = 8;
+const int VALOR_OBJETIVO = 2048;
+
+// variaveis
+int tabuleiro[DIMENSAO_TABULEIRO_MAX][DIMENSAO_TABULEIRO_MAX]; // 0 = casa vazia
+int dimensao; // de 3 a 8
+int pontuacao;
+
+// jogo
+struct Jogo {
+    int tabuleiro[DIMENSAO_TABULEIRO_MAX][DIMENSAO_TABULEIRO_MAX];
+    int dimensao;
+    int pontuacao;
+    char modo; // 'N' = numeros, 'L' = letras
+    bool ativo; // false = fim do jogo
+    };
+
+// funcoes: modulo 1
+void configurarJogo(Jogo &jogo);
+void iniciarJogo(Jogo &jogo);
+void criarPeca(Jogo &jogo);
+
+// modulo 2
+bool cima(Jogo &jogo);
+bool baixo(Jogo &jogo);
+bool esquerda(Jogo &jogo);
+bool direita(Jogo &jogo);
+
+// modulo 3
+void jogar(Jogo &jogo);
+void adicionarPontos(Jogo &jogo, int valorFundido);
+bool fim(const Jogo &jogo);
+bool ganhou(const Jogo &jogo);
+void verResultado(const Jogo &jogo);
+
+// modulo 4
+void verTabuleiro(const Jogo &jogo);
+char lerComando();
+string valorString(int valor, char modo);
+
+
+    
