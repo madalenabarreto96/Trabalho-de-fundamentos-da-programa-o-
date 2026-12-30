@@ -7,11 +7,6 @@ const int DIMENSAO_TABULEIRO_MIN = 3;
 const int DIMENSAO_TABULEIRO_MAX = 8;
 const int VALOR_OBJETIVO = 2048;
 
-// variaveis
-int tabuleiro[DIMENSAO_TABULEIRO_MAX][DIMENSAO_TABULEIRO_MAX]; // 0 = casa vazia
-int dimensao; // de 3 a 8
-int pontuacao;
-
 // jogo
 struct Jogo {
     int tabuleiro[DIMENSAO_TABULEIRO_MAX][DIMENSAO_TABULEIRO_MAX];
